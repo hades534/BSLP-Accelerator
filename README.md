@@ -9,8 +9,6 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-green.svg)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-red.svg)
 
-*Anonymous repository accompanying a double-blind submission.*
-
 </div>
 
 ---
@@ -202,10 +200,6 @@ The [`results/`](results/) directory contains the raw outputs behind every table
 - hierarchical Genus reports.
 
 [`results/README.md`](results/README.md) maps each file to the paper.
-
-## Citation
-
-A citation entry will be added after the review process.
 
 ## License
 
