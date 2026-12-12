@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Training artefacts (large; regenerate with software/)
+data/
+checkpoints/
+export/
+*.pth
+*.pt
+*.zip
+
+# Simulation and synthesis outputs
+*.vvp
+*.vcd
+*.dcp
+synthesis/genus/hsa_genus_kit/
+synthesis/genus/hsa_genus_kit.tar.gz
+synthesis/vivado/project/
+*.jou
+*.log
+.Xil/
+
+# Licensed technology files (never commit)
+*.lib

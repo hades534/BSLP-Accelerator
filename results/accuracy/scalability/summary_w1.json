@@ -1,0 +1,30 @@
+[
+ {
+  "cell": "r56_R4_n1n6_shared_s43",
+  "kind": "r56",
+  "model": "resnet56",
+  "block": 4,
+  "row": "R4_n1n6_shared",
+  "seed": 43,
+  "final_acc": 92.83,
+  "best_acc": 92.88,
+  "w8a8": 92.66,
+  "bn_recal": 92.82,
+  "index_reduction_pct": 88.62144831606462,
+  "minutes": 231.82229926188788
+ },
+ {
+  "cell": "b8_R4_n1n6_shared_s44",
+  "kind": "b8",
+  "model": "resnet20",
+  "block": 8,
+  "row": "R4_n1n6_shared",
+  "seed": 44,
+  "final_acc": 87.42,
+  "best_acc": 87.5,
+  "w8a8": 87.47,
+  "bn_recal": 87.36,
+  "index_reduction_pct": 93.54981943046593,
+  "minutes": 141.61615895430248
+ }
+]

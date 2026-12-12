@@ -1,0 +1,127 @@
+% End-to-end architecture of the proposed accelerator (standalone; compile with build.sh in this folder).
+% Faithful to the RTL: Novelty/hardware/rtl (hsa_top.sv, systolic_array.sv, pe_line.sv, pe_group.sv, pe.sv).
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\definecolor{cNew}{RGB}{255,127,14}     % new in this work
+\definecolor{cLSP}{RGB}{31,119,180}     % LSP extension
+\definecolor{cBase}{RGB}{245,245,245}   % unchanged from HSA
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=4pt,width=3pt]},
+  blk/.style={draw,rounded corners=1.5pt,fill=cBase,align=center,inner sep=2pt,line width=0.5pt},
+  new/.style={blk,fill=cNew!28,draw=cNew!85!black},
+  lsp/.style={blk,fill=cLSP!10,draw=cLSP!80!black,dashed},
+  pe/.style={draw,fill=white,minimum width=0.27cm,minimum height=0.27cm,inner sep=0pt,line width=0.4pt},
+  grp/.style={draw,rounded corners=1pt,fill=cBase,minimum width=1.18cm,minimum height=0.5cm,inner sep=0pt,line width=0.45pt},
+  bus/.style={line width=1.4pt,cNew!85!black},
+  ctl/.style={densely dashed,line width=0.5pt,->},
+  dat/.style={line width=0.6pt,->}]
+
+% ------------------------------------------------------------------ memories (left)
+\node[blk,minimum width=2.6cm,minimum height=0.85cm] (ifm) at (1.3,5.55) {IFM buffer\\$N_G$ banks (BRAM)};
+\node[blk,minimum width=2.6cm,minimum height=0.85cm] (wm)  at (1.3,4.25) {Weight memory\\(BRAM)};
+\node[blk,minimum width=2.6cm,minimum height=0.55cm] (km)  at (1.3,3.15) {1$\times$1 keep bits (2:4)};
+\node[new,minimum width=2.6cm,minimum height=0.75cm] (cm)  at (1.3,1.95) {Pattern-code memory\\3 bit / block};
+
+% host interface
+\node[font=\scriptsize,align=center] (host) at (-1.15,3.75) {Host\\(DMA)};
+\foreach \m in {ifm,wm,cm,km} \draw[dat,gray!70!black] (host.east) -- (\m.west);
+
+% ------------------------------------------------------------------ engines (column 2)
+\node[blk,minimum width=2.45cm,minimum height=0.85cm] (lb) at (4.35,5.55) {Row loader +\\line buffer};
+\node[blk,minimum width=2.45cm,minimum height=0.85cm] (ws) at (4.35,4.25) {Weight fetcher +\\weight stage};
+\node[blk,minimum width=2.45cm,minimum height=0.55cm] (st) at (4.35,6.65) {Streamer};
+\draw[dat] (ifm) -- (lb);
+\draw[dat] (wm) -- (ws);
+\draw[dat] (lb.north) -- (st.south);
+% keep bits -> weight fetcher (own entry, left)
+\draw[dat] (km.east) -- (3.35,3.15) -- (3.35,3.825);
+% LSP: job expander + pass table, fed by the block codes, gives the pass order
+\node[lsp,minimum width=1.9cm,minimum height=0.75cm] (jx) at (4.6,2.85) {Job expander +\\pass table (LSP)};
+\draw[ctl,cLSP!80!black] (2.6,2.12) -- (3.85,2.12) -- (3.85,2.475);
+\node[font=\scriptsize,text=cLSP!80!black,anchor=south] at (3.2,2.12) {codes};
+\draw[ctl,cLSP!80!black] (jx.north) -- (4.6,3.825) node[pos=0.5,right,font=\scriptsize,text=cLSP!80!black] {pass order};
+
+% ------------------------------------------------------------------ PE core
+\def\cx{{7.55,9.35,12.35}}   % lane columns g = 1, 2, N_G
+\node[font=\scriptsize\itshape,anchor=north east] at (13.8,7.22) {PE core: $N_L\times N_G$ PE groups, $3N_LN_G$ INT8 MACs};
+% six-way line switches, one per lane, in front of the broadcast
+\foreach \i/\g in {0/1,1/2,2/{N_G}} {
+  \pgfmathsetmacro{\c}{\cx[\i]}
+  \node[new,minimum width=1.25cm,minimum height=0.5cm] (ls\i) at (\c+0.2,5.95) {LS$_{\g}$, 6-way};
+}
+\node at (10.95,5.95) {$\cdots$};
+% IFM row bus from streamer to the switches
+\draw[line width=0.6pt] (st.east) -- (12.55,6.65);
+\foreach \i in {0,1,2} \draw[dat] ($(ls\i.north)+(0,0.45)$) -- (ls\i.north);
+\node[font=\scriptsize,anchor=north] at (10.95,6.6) {3 IFM rows per lane};
+% pattern-code stage -> switch select
+\draw[densely dashed,line width=0.5pt,cNew!85!black] (2.6,1.78) -- (6.05,1.78) arc[start angle=180,end angle=0,radius=0.1] -- (6.35,1.78) -- (6.35,5.42) -- (12.97,5.42);
+\foreach \i in {0,1,2} \draw[ctl,cNew!85!black] ($(ls\i.south)+(0.42,-0.24)$) -- ($(ls\i.south)+(0.42,0)$);
+\node[font=\scriptsize,text=cNew!70!black,anchor=north] at (4.6,1.76) {route codes (one per lane)};
+
+% lines l_1, l_2, l_{N_L}
+\def\ly{{4.55,3.35,1.45}}
+\foreach \j/\l in {0/1,1/2,2/{N_L}} {
+  \pgfmathsetmacro{\y}{\ly[\j]}
+  \foreach \i in {0,1,2} {
+    \pgfmathsetmacro{\c}{\cx[\i]}
+    \node[grp] (g\i\j) at (\c+0.35,\y) {};
+    \node[pe] (p1\i\j) at (\c-0.03,\y) {};
+    \node[pe] (p2\i\j) at (\c+0.35,\y) {};
+    \node[pe] (p3\i\j) at (\c+0.73,\y) {};
+    \draw[-{Stealth[length=2pt,width=2pt]},line width=0.35pt] (p1\i\j) -- (p2\i\j);
+    \draw[-{Stealth[length=2pt,width=2pt]},line width=0.35pt] (p2\i\j) -- (p3\i\j);
+    \draw[dat] (\c-0.45,\y) -- (g\i\j.west);
+  }
+  \node at (10.95,\y) {$\cdots$};
+  \node[draw,circle,inner sep=0.5pt,fill=white] (sum\j) at (13.55,\y) {$\Sigma$};
+  \draw[dat] (g2\j.east) -- (sum\j.west);
+  \node[font=\scriptsize,anchor=east] at (6.95,\y) {$\ell_{\l}$};
+}
+\foreach \i in {0,1,2} {\pgfmathsetmacro{\c}{\cx[\i]} \node at (\c+0.35,2.45) {$\vdots$};}
+% broadcast buses (rows routed once, before the broadcast)
+\foreach \i in {0,1,2} {
+  \pgfmathsetmacro{\c}{\cx[\i]}
+  \draw[bus] (\c-0.45,5.70) -- (\c-0.45,1.2);
+  \draw[bus] (ls\i.south) ++(-0.65,0) -- (\c-0.45,5.70);
+}
+
+% weights: point-to-point into every group
+\draw[line width=0.6pt] (ws.east) -- (6.15,4.25) |- (6.15,0.75) -- (13.1,0.75);
+\foreach \i in {0,1,2} {\pgfmathsetmacro{\c}{\cx[\i]} \draw[->,line width=0.4pt,gray!60!black] (\c+0.75,0.75) -- (\c+0.75,1.2);}
+\node[font=\scriptsize,anchor=north] at (9.6,0.72) {weights and keep bits, point-to-point to every PE group};
+% PE-core frame
+\begin{scope}[on background layer]
+  \node[draw=gray!70,rounded corners=3pt,fit={(6.45,0.35) (13.85,7.25)},inner sep=0pt,fill=gray!4] {};
+\end{scope}
+% PE-group detail callout
+\node[font=\scriptsize,anchor=west,align=left] at (14.0,5.95) {PE group: three\\chained PEs, one\\weight per kernel\\column};
+
+% ------------------------------------------------------------------ output side
+\node[blk,minimum width=2.4cm,minimum height=0.85cm] (ga) at (15.55,3.35) {Global adder\\(read-modify-write)};
+\node[blk,minimum width=2.4cm,minimum height=0.85cm] (ofm) at (15.55,1.45) {OFM buffer\\$N_L$ banks};
+\draw[line width=0.6pt] (14.1,4.55) -- (14.1,1.45);
+\foreach \j in {0,1,2} {\pgfmathsetmacro{\y}{\ly[\j]} \draw[line width=0.6pt] (sum\j.east) -- (14.1,\y);}
+\draw[dat] (14.1,3.35) -- (ga.west) node[pos=0.5,above,font=\scriptsize] {};
+\draw[dat] ($(ga.south)+(-0.35,0)$) -- ($(ofm.north)+(-0.35,0)$);
+\draw[dat] ($(ofm.north)+(0.35,0)$) -- ($(ga.south)+(0.35,0)$);
+\node[font=\scriptsize,anchor=west] at (14.15,4.75) {partial sums};
+\draw[dat,gray!70!black] (ofm.south) -- ++(0,-0.45) node[below,font=\scriptsize] {to host};
+
+
+
+% ------------------------------------------------------------------ legend (bottom left)
+\begin{scope}[font=\scriptsize]
+  \node[new,minimum width=0.4cm,minimum height=0.22cm] at (-1.25,1.0) {};
+  \node[anchor=west] at (-1.0,1.0) {new in this work (PP + BSR)};
+  \node[lsp,minimum width=0.4cm,minimum height=0.22cm] at (-1.25,0.66) {};
+  \node[anchor=west] at (-1.0,0.66) {Latin-square pieces (LSP)};
+  \node[blk,minimum width=0.4cm,minimum height=0.22cm] at (-1.25,0.32) {};
+  \node[anchor=west] at (-1.0,0.32) {retained from HSA};
+  \draw[bus] (-1.25,-0.1) -- (-1.25,0.1);
+  \node[anchor=west] at (-1.0,0.0) {routed rows, broadcast to $N_L$ lines};
+\end{scope}
+\end{tikzpicture}
+\end{document}

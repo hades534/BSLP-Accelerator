@@ -1,0 +1,43 @@
+[
+ {
+  "cell": "R1_p01_l1_mb_resnet20a_s45",
+  "row": "R1_p01_l1_mb",
+  "seed": 45,
+  "final_acc": 83.56,
+  "best_acc": 83.56,
+  "w8a8": 83.31,
+  "bn_recal": 84.09,
+  "index_reduction_pct": 88.88888888888889,
+  "minutes": 121.71979098717371
+ },
+ {
+  "cell": "R2_p01_frozen_resnet20a_s45",
+  "row": "R2_p01_frozen",
+  "seed": 45,
+  "final_acc": 86.62,
+  "best_acc": 86.66,
+  "w8a8": 86.56,
+  "bn_recal": 86.59,
+  "index_reduction_pct": 88.88888888888889,
+  "minutes": 123.05441650946935
+ },
+ {
+  "cell": "R4_n1n6_shared_resnet20a_s45",
+  "row": "R4_n1n6_shared",
+  "seed": 45,
+  "final_acc": 87.83,
+  "best_acc": 87.96,
+  "w8a8": 87.87,
+  "bn_recal": 87.99,
+  "index_reduction_pct": 88.88888888888889,
+  "minutes": 146.66979221105575
+ },
+ {
+  "cell": "dense_resnet20a_s43",
+  "row": "dense",
+  "seed": 43,
+  "final_acc": 89.85,
+  "best_acc": 89.92,
+  "minutes": 111.70972229639689
+ }
+]

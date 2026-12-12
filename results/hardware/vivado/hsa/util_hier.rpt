@@ -1,0 +1,135 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Sun Nov 22 20:20:03 2026
+| Host         : <redacted>
+| Command      : report_utilization -hierarchical -hierarchical_depth 4 -file {<redacted>}
+| Design       : hsa_top
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------+----------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|              Instance             |     Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-----------------------------------+----------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| hsa_top                           |          (top) |       3057 |       2796 |     256 |    5 | 1766 |      8 |      1 |    4 |         56 |
+|   (hsa_top)                       |          (top) |       2022 |       1761 |     256 |    5 | 1025 |      8 |      1 |    4 |          8 |
+|   pe_core                         | systolic_array |       1037 |       1037 |       0 |    0 |  741 |      0 |      0 |    0 |         48 |
+|     gen_pe_line[0].line_inst      |        pe_line |        262 |        262 |       0 |    0 |  210 |      0 |      0 |    0 |         12 |
+|       (gen_pe_line[0].line_inst)  |        pe_line |         65 |         65 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|       gen_pe_group[0].pg_inst     |    pe_group_60 |         42 |         42 |       0 |    0 |   54 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[0].pg_inst) |    pe_group_60 |          1 |          1 |       0 |    0 |   27 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_76 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_77 |         13 |         13 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_78 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_79 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|       gen_pe_group[1].pg_inst     |    pe_group_61 |         43 |         43 |       0 |    0 |   52 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[1].pg_inst) |    pe_group_61 |          1 |          1 |       0 |    0 |   25 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_72 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_73 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_74 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_75 |         14 |         14 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|       gen_pe_group[2].pg_inst     |    pe_group_62 |         42 |         42 |       0 |    0 |   52 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[2].pg_inst) |    pe_group_62 |          1 |          1 |       0 |    0 |   25 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_68 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_69 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_70 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_71 |         13 |         13 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|       gen_pe_group[3].pg_inst     |    pe_group_63 |         72 |         72 |       0 |    0 |   52 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[3].pg_inst) |    pe_group_63 |          1 |          1 |       0 |    0 |   25 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_64 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_65 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_66 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_67 |         43 |         43 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|     gen_pe_line[1].line_inst      |      pe_line_0 |        259 |        259 |       0 |    0 |  176 |      0 |      0 |    0 |         12 |
+|       (gen_pe_line[1].line_inst)  |      pe_line_0 |         65 |         65 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|       gen_pe_group[0].pg_inst     |    pe_group_40 |         41 |         41 |       0 |    0 |   44 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[0].pg_inst) |    pe_group_40 |          1 |          1 |       0 |    0 |   17 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_56 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_57 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_58 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_59 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|       gen_pe_group[1].pg_inst     |    pe_group_41 |         43 |         43 |       0 |    0 |   44 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[1].pg_inst) |    pe_group_41 |          1 |          1 |       0 |    0 |   17 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_52 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_53 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_54 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_55 |         14 |         14 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|       gen_pe_group[2].pg_inst     |    pe_group_42 |         42 |         42 |       0 |    0 |   44 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[2].pg_inst) |    pe_group_42 |          1 |          1 |       0 |    0 |   17 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_48 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_49 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_50 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_51 |         13 |         13 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|       gen_pe_group[3].pg_inst     |    pe_group_43 |         71 |         71 |       0 |    0 |   44 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[3].pg_inst) |    pe_group_43 |          1 |          1 |       0 |    0 |   17 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_44 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_45 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_46 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_47 |         42 |         42 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|     gen_pe_line[2].line_inst      |      pe_line_1 |        259 |        259 |       0 |    0 |  176 |      0 |      0 |    0 |         12 |
+|       (gen_pe_line[2].line_inst)  |      pe_line_1 |         65 |         65 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|       gen_pe_group[0].pg_inst     |    pe_group_20 |         41 |         41 |       0 |    0 |   44 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[0].pg_inst) |    pe_group_20 |          1 |          1 |       0 |    0 |   17 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_36 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_37 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_38 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_39 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|       gen_pe_group[1].pg_inst     |    pe_group_21 |         43 |         43 |       0 |    0 |   44 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[1].pg_inst) |    pe_group_21 |          1 |          1 |       0 |    0 |   17 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_32 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_33 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_34 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_35 |         14 |         14 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|       gen_pe_group[2].pg_inst     |    pe_group_22 |         42 |         42 |       0 |    0 |   44 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[2].pg_inst) |    pe_group_22 |          1 |          1 |       0 |    0 |   17 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_28 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_29 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_30 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_31 |         13 |         13 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|       gen_pe_group[3].pg_inst     |    pe_group_23 |         71 |         71 |       0 |    0 |   44 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[3].pg_inst) |    pe_group_23 |          1 |          1 |       0 |    0 |   17 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_24 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_25 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_26 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_27 |         42 |         42 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|     gen_pe_line[3].line_inst      |      pe_line_2 |        260 |        260 |       0 |    0 |  179 |      0 |      0 |    0 |         12 |
+|       (gen_pe_line[3].line_inst)  |      pe_line_2 |         65 |         65 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|       gen_pe_group[0].pg_inst     |       pe_group |         41 |         41 |       0 |    0 |   47 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[0].pg_inst) |       pe_group |          1 |          1 |       0 |    0 |   17 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_16 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_17 |         12 |         12 |       0 |    0 |   11 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_18 |         20 |         20 |       0 |    0 |   10 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_19 |          4 |          4 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|       gen_pe_group[1].pg_inst     |     pe_group_3 |         43 |         43 |       0 |    0 |   44 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[1].pg_inst) |     pe_group_3 |          1 |          1 |       0 |    0 |   17 |      0 |      0 |    0 |          0 |
+|         ls_inst                   | line_switch_12 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |          pe_13 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_14 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_15 |         14 |         14 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|       gen_pe_group[2].pg_inst     |     pe_group_4 |         42 |         42 |       0 |    0 |   44 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[2].pg_inst) |     pe_group_4 |          1 |          1 |       0 |    0 |   17 |      0 |      0 |    0 |          0 |
+|         ls_inst                   |  line_switch_8 |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |           pe_9 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |          pe_10 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |          pe_11 |         13 |         13 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|       gen_pe_group[3].pg_inst     |     pe_group_5 |         71 |         71 |       0 |    0 |   44 |      0 |      0 |    0 |          3 |
+|         (gen_pe_group[3].pg_inst) |     pe_group_5 |          1 |          1 |       0 |    0 |   17 |      0 |      0 |    0 |          0 |
+|         ls_inst                   |    line_switch |          4 |          4 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|         pe1                       |             pe |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe2                       |           pe_6 |         12 |         12 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
+|         pe3                       |           pe_7 |         42 |         42 |       0 |    0 |    9 |      0 |      0 |    0 |          1 |
++-----------------------------------+----------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
