@@ -9,7 +9,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-green.svg)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-red.svg)
 
-
+*Anonymous repository accompanying a double-blind submission.*
 
 </div>
 
@@ -52,10 +52,18 @@ ResNet-20 on CIFAR-10, three seeds (mean ± standard deviation); hardware at N<s
 | LSP, budget 2/3 | 86.32 ± 0.08 | 86.54 ± 0.15 | +1.72 | 88.0% | 258,699 (−27.7%) | **0.924 mJ (−25.9%)** |
 | **LSP, budget 4/3** | **89.41 ± 0.09** | **89.48 ± 0.14** | **+4.81** | 88.0% | 470,816 | 1.681 mJ |
 
+Dense (unpruned) ResNet-20 reaches 89.65% with the same Adam recipe and 92.61% with SGD.
+
 **Hardware cost of PP + BSR:**
 - **Cycles, DSPs and block RAM:** identical to HSA.
 - **FPGA PE core** (XCZU7EV, post-route): smaller, 993 against 1,037 LUTs and 546 against 741 flip-flops.
 - **45 nm ASIC** (Cadence Genus, GPDK045): +0.03% PE-core area at identical power, and 4.9% lower power for the whole accelerator.
+
+**Hardware cost of LSP**, over PP + BSR (one bitstream serves every budget):
+- **FPGA:** +565 LUTs, +5 DSPs for per-lane IFM address arithmetic, and +2 BRAM for the per-lane pass tables (4 × 1024 × 9 bit).
+- **45 nm ASIC:** +6.4% logic area (+6.6% over HSA), excluding the pass tables.
+
+**What LSP at budget 2/3 buys:** 27.7% fewer cycles, 38% more throughput and 25.9% less energy per image. Its accuracy is 1.72 points above HSA and within 0.42 points of HSA + ST.
 
 **Scalability and robustness:**
 
@@ -65,6 +73,10 @@ ResNet-20 on CIFAR-10, three seeds (mean ± standard deviation); hardware at N<s
 | ResNet-20, SGD | 2 | HSA + ST | 88.58 | 89.70 ± 0.30 | +1.12 |
 | ResNet-56, SGD | 1 | HSA + ST | 91.01 | 92.83 | +1.82 |
 | Zero-padding shortcuts (HSA's network variant) | 3 | HSA | 82.76 | 87.67 ± 0.24 | +4.91 |
+
+**Comparison with other FPGA accelerators:**
+- **Fair metrics:** GOPS/DSP and the same-array gain. LSP at budget 2/3 reaches 1.03 GOPS/DSP, the highest among the compared designs, and raises the HSA architecture from 65.5 to 88.4 GOPS/W.
+- **Absolute GOPS/W** is below HSA's reported 93.18. That figure is measured on VGG-16 with a larger array, while our 4 × 4 array spreads the device's 0.593 W static power over fewer MACs on ResNet-20.
 
 Every number above can be traced to the files in [`results/`](results/).
 
@@ -191,7 +203,9 @@ The [`results/`](results/) directory contains the raw outputs behind every table
 
 [`results/README.md`](results/README.md) maps each file to the paper.
 
+## Citation
 
+A citation entry will be added after the review process.
 
 ## License
 
